@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = [
+    "0000-introduction",
+    "0001-naive-printer",
+    "0002-document-model",
+    "0003-oppen-1980",
+    "0004-hughes-1995",
+    "0005-wadler-1998",
+    "0006-lindig-2000",
+    "0007-leijen-2001",
+    "0008-chitil-swierstra",
+]
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.75"
+license = "Apache-2.0"
+authors = ["Danny Willems <danny@badaas.be>"]
+
+[workspace.lints.rust]
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+needless_lifetimes = "allow"
