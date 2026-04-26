@@ -10,6 +10,9 @@ members = [
     "0006-lindig-2000",
     "0007-leijen-2001",
     "0008-chitil-swierstra",
+    "0009-bernardy-2017",
+    "0010-precedence-ramsey",
+    "0011-real-world-formatters",
 ]
 
 [workspace.package]
