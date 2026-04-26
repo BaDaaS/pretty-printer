@@ -68,12 +68,22 @@ pub struct Layout {
 
 impl Layout {
     fn empty() -> Self {
-        Layout { height: 0, max_width: 0, last_width: 0, text: String::new() }
+        Layout {
+            height: 0,
+            max_width: 0,
+            last_width: 0,
+            text: String::new(),
+        }
     }
 
     fn text(s: &str) -> Self {
         let n = s.chars().count();
-        Layout { height: 0, max_width: n, last_width: n, text: s.to_string() }
+        Layout {
+            height: 0,
+            max_width: n,
+            last_width: n,
+            text: s.to_string(),
+        }
     }
 
     /// Concatenate two layouts horizontally: `b` starts after `a`'s last

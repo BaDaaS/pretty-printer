@@ -13,6 +13,9 @@ members = [
     "0009-bernardy-2017",
     "0010-precedence-ramsey",
     "0011-real-world-formatters",
+    "0012-trivia",
+    "0013-lexer",
+    "0014-parser",
 ]
 
 [workspace.package]

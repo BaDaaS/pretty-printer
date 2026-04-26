@@ -58,17 +58,47 @@ pub struct OpInfo {
 /// A small fixture: standard arithmetic + a unary minus + a postfix `!`.
 pub fn lookup(op: &str) -> OpInfo {
     match op {
-        "||" => OpInfo { prec: 1, assoc: Assoc::Right },
-        "&&" => OpInfo { prec: 2, assoc: Assoc::Right },
-        "==" | "!=" => OpInfo { prec: 3, assoc: Assoc::Non },
-        "<" | "<=" | ">" | ">=" => OpInfo { prec: 4, assoc: Assoc::Non },
-        "+" | "-" => OpInfo { prec: 5, assoc: Assoc::Left },
-        "*" | "/" | "%" => OpInfo { prec: 6, assoc: Assoc::Left },
-        "^" => OpInfo { prec: 7, assoc: Assoc::Right },
+        "||" => OpInfo {
+            prec: 1,
+            assoc: Assoc::Right,
+        },
+        "&&" => OpInfo {
+            prec: 2,
+            assoc: Assoc::Right,
+        },
+        "==" | "!=" => OpInfo {
+            prec: 3,
+            assoc: Assoc::Non,
+        },
+        "<" | "<=" | ">" | ">=" => OpInfo {
+            prec: 4,
+            assoc: Assoc::Non,
+        },
+        "+" | "-" => OpInfo {
+            prec: 5,
+            assoc: Assoc::Left,
+        },
+        "*" | "/" | "%" => OpInfo {
+            prec: 6,
+            assoc: Assoc::Left,
+        },
+        "^" => OpInfo {
+            prec: 7,
+            assoc: Assoc::Right,
+        },
         // Prefix `-`, `!`
-        "neg" => OpInfo { prec: 8, assoc: Assoc::Right },
-        "!" => OpInfo { prec: 9, assoc: Assoc::Left }, // postfix
-        _ => OpInfo { prec: 0, assoc: Assoc::Non },
+        "neg" => OpInfo {
+            prec: 8,
+            assoc: Assoc::Right,
+        },
+        "!" => OpInfo {
+            prec: 9,
+            assoc: Assoc::Left,
+        }, // postfix
+        _ => OpInfo {
+            prec: 0,
+            assoc: Assoc::Non,
+        },
     }
 }
 ```

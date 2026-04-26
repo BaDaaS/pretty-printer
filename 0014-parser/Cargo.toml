@@ -1,0 +1,13 @@
+[package]
+name = "course_0014_parser"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+course_0013_lexer = { path = "../0013-lexer" }
+
+[lints]
+workspace = true
