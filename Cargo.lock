@@ -64,3 +64,39 @@ version = "0.1.0"
 dependencies = [
  "course_0013_lexer",
 ]
+
+[[package]]
+name = "course_0015_system_f"
+version = "0.1.0"
+dependencies = [
+ "course_0006_lindig_2000",
+ "course_0014_parser",
+]
+
+[[package]]
+name = "course_0016_system_f_omega"
+version = "0.1.0"
+dependencies = [
+ "course_0006_lindig_2000",
+ "course_0014_parser",
+ "course_0015_system_f",
+]
+
+[[package]]
+name = "course_0017_macros"
+version = "0.1.0"
+dependencies = [
+ "course_0006_lindig_2000",
+ "course_0014_parser",
+ "course_0015_system_f",
+]
+
+[[package]]
+name = "course_0018_final"
+version = "0.1.0"
+dependencies = [
+ "course_0014_parser",
+ "course_0015_system_f",
+ "course_0016_system_f_omega",
+ "course_0017_macros",
+]

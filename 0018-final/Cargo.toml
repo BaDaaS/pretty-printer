@@ -1,0 +1,20 @@
+[package]
+name = "course_0018_final"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+course_0014_parser = { path = "../0014-parser" }
+course_0015_system_f = { path = "../0015-system-f" }
+course_0016_system_f_omega = { path = "../0016-system-f-omega" }
+course_0017_macros = { path = "../0017-macros" }
+
+[[bin]]
+name = "fmt-fomega"
+path = "src/bin/fmt_fomega.rs"
+
+[lints]
+workspace = true

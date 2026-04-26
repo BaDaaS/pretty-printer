@@ -1,0 +1,15 @@
+[package]
+name = "course_0016_system_f_omega"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+course_0006_lindig_2000 = { path = "../0006-lindig-2000" }
+course_0014_parser = { path = "../0014-parser" }
+course_0015_system_f = { path = "../0015-system-f" }
+
+[lints]
+workspace = true

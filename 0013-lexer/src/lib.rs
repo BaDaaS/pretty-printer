@@ -159,28 +159,28 @@ fn lex_one(bytes: &[u8], i: usize) -> Result<(TokenKind, usize), String> {
     let c = bytes[i];
     // Punctuation and operators
     match c {
-        b'(' => return Ok((TokenKind::LParen, i + 1)),
-        b')' => return Ok((TokenKind::RParen, i + 1)),
-        b'{' => return Ok((TokenKind::LBrace, i + 1)),
-        b'}' => return Ok((TokenKind::RBrace, i + 1)),
-        b'[' => return Ok((TokenKind::LBracket, i + 1)),
-        b']' => return Ok((TokenKind::RBracket, i + 1)),
-        b':' => return Ok((TokenKind::Colon, i + 1)),
-        b';' => return Ok((TokenKind::Semicolon, i + 1)),
-        b',' => return Ok((TokenKind::Comma, i + 1)),
-        b'.' => return Ok((TokenKind::Dot, i + 1)),
-        b'*' => return Ok((TokenKind::Star, i + 1)), // also reused as multiplication via parse_kind logic
+        b'(' => Ok((TokenKind::LParen, i + 1)),
+        b')' => Ok((TokenKind::RParen, i + 1)),
+        b'{' => Ok((TokenKind::LBrace, i + 1)),
+        b'}' => Ok((TokenKind::RBrace, i + 1)),
+        b'[' => Ok((TokenKind::LBracket, i + 1)),
+        b']' => Ok((TokenKind::RBracket, i + 1)),
+        b':' => Ok((TokenKind::Colon, i + 1)),
+        b';' => Ok((TokenKind::Semicolon, i + 1)),
+        b',' => Ok((TokenKind::Comma, i + 1)),
+        b'.' => Ok((TokenKind::Dot, i + 1)),
+        b'*' => Ok((TokenKind::Star, i + 1)), // also reused as multiplication via parse_kind logic
         b'\\' => {
             if i + 1 < bytes.len() && bytes[i + 1] == b'\\' {
                 return Ok((TokenKind::BigLambda, i + 2));
             }
-            return Ok((TokenKind::Lambda, i + 1));
+            Ok((TokenKind::Lambda, i + 1))
         }
         b'-' => {
             if i + 1 < bytes.len() && bytes[i + 1] == b'>' {
                 return Ok((TokenKind::Arrow, i + 2));
             }
-            return Ok((TokenKind::Ident("-".into()), i + 1));
+            Ok((TokenKind::Ident("-".into()), i + 1))
         }
         b'+' | b'/' | b'<' | b'>' | b'!' | b'&' | b'|' => {
             let nxt = bytes.get(i + 1).copied();
@@ -194,7 +194,7 @@ fn lex_one(bytes: &[u8], i: usize) -> Result<(TokenKind, usize), String> {
             );
             let len = if two { 2 } else { 1 };
             let s = std::str::from_utf8(&bytes[i..i + len]).unwrap().to_string();
-            return Ok((TokenKind::Ident(s), i + len));
+            Ok((TokenKind::Ident(s), i + len))
         }
         b'=' => {
             if i + 2 < bytes.len() && bytes[i + 1] == b'=' && bytes[i + 2] == b'>' {
@@ -203,7 +203,7 @@ fn lex_one(bytes: &[u8], i: usize) -> Result<(TokenKind, usize), String> {
             if i + 1 < bytes.len() && bytes[i + 1] == b'>' {
                 return Ok((TokenKind::DoubleArrow, i + 2));
             }
-            return Ok((TokenKind::Equals, i + 1));
+            Ok((TokenKind::Equals, i + 1))
         }
         b'0'..=b'9' => {
             let mut j = i;
@@ -214,7 +214,7 @@ fn lex_one(bytes: &[u8], i: usize) -> Result<(TokenKind, usize), String> {
                 .unwrap()
                 .parse()
                 .map_err(|e| format!("bad integer at {}: {}", i, e))?;
-            return Ok((TokenKind::Int(n), j));
+            Ok((TokenKind::Int(n), j))
         }
         c if c.is_ascii_alphabetic() || c == b'_' => {
             let mut j = i;
@@ -234,7 +234,7 @@ fn lex_one(bytes: &[u8], i: usize) -> Result<(TokenKind, usize), String> {
                 _ if s.starts_with(|c: char| c.is_ascii_uppercase()) => TokenKind::UpperIdent(s),
                 _ => TokenKind::Ident(s),
             };
-            return Ok((kind, j));
+            Ok((kind, j))
         }
         _ => Err(format!("unexpected char `{}` at {}", c as char, i)),
     }

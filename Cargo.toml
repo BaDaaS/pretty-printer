@@ -16,6 +16,10 @@ members = [
     "0012-trivia",
     "0013-lexer",
     "0014-parser",
+    "0015-system-f",
+    "0016-system-f-omega",
+    "0017-macros",
+    "0018-final",
 ]
 
 [workspace.package]
@@ -29,3 +33,10 @@ unused_must_use = "deny"
 
 [workspace.lints.clippy]
 needless_lifetimes = "allow"
+needless_return = "allow"
+match_like_matches_macro = "allow"
+if_same_then_else = "allow"
+manual_strip = "allow"
+while_let_loop = "allow"
+collapsible_match = "allow"
+collapsible_if = "allow"
